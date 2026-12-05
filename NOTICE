@@ -9,3 +9,9 @@ under src/. The general, predecessor, and scalar kernels build on fastdoku
 and credit Tdoku and the JCZSolve algorithm family as described there.
 The cooperative race and bulk dispatcher are this project's additions.
 No external puzzle corpus, trained lookup, research ledger, or binary is shipped.
+
+Original project contributions, including agent-authored additions, are
+available under LICENSE-MIT to the extent the project holds rights in them.
+For files mixing original and upstream code, retain both the applicable
+upstream notices and the MIT notice for the original portions. This does not
+change the licenses of upstream material or third-party benchmark data.
