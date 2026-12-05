@@ -35,6 +35,8 @@ Times sum the median results per dataset. Both programs agreed on every uniquene
 
 Read the [full results](docs/BENCHMARK.md), [method](docs/METHOD.md), and [replay guide](bench/README.md).
 
+The [matched search-rule study](docs/SEARCH-RULES.md) compares the released solver with Tdoku PR #14 and two experimental changes. The fastest variant on the weighted public benchmark lost on fresh puzzles, so it did not replace the default.
+
 The normal build omits polling for the non-racing Challenger, uniqueness checks, and independent bulk workers. The race-enabled solver retains cancellation.
 
 ## Optional compiler experiments
