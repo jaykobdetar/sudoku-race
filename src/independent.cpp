@@ -1,4 +1,5 @@
 #include "race.hpp"
+#include "solo_challenger.hpp"
 #include <algorithm>
 #include <cerrno>
 #include <charconv>
@@ -9,13 +10,12 @@
 #include <sys/socket.h>
 #include <sys/wait.h>
 using namespace sudoku;
-extern "C" int race_challenger(const unsigned char*,unsigned char*);
 namespace {
 constexpr unsigned block_size=1024;
 struct Shared {unsigned n=0;Grid grids[block_size],answers[block_size];int statuses[block_size];};
 void solve_half(Shared& s,unsigned parity){
     for(unsigned i=parity;i<s.n;i+=2){auto& g=s.grids[i];auto& a=s.answers[i];
-        int ok=race_challenger(g.data(),a.data());
+        int ok=solve_challenger_solo(g.data(),a.data());
         s.statuses[i]=(ok==0 || (ok==1&&verified(g,a)))?ok:-1;
     }
 }

@@ -1,5 +1,6 @@
 #include "calibration.hpp"
 #include "selection.hpp"
+#include "solo_challenger.hpp"
 #include <algorithm>
 #include <charconv>
 #include <filesystem>
@@ -10,7 +11,6 @@
 #include <string>
 #include <vector>
 using namespace sudoku;
-extern "C" int race_challenger(const unsigned char*,unsigned char*);
 extern "C" int race_old(const unsigned char*,unsigned char*);
 extern "C" int race_scalar(const unsigned char*,unsigned char*);
 extern "C" int race_tdoku(const unsigned char*,unsigned char*);
@@ -133,6 +133,7 @@ int main(int argc,char** argv) try {
     for(auto partner:o.partner_by_phase)if(partner && (!racing || !o.work_gate || partner==kernel(primary)))
         throw std::runtime_error("Phase-specific partners need a gated race and a different kernel");
     Search first=kernel(racing?primary:mode),second=kernel(secondary);
+    if(!racing && mode=="challenger")first=solve_challenger_solo;
     if(racing && primary==secondary)throw std::runtime_error("Choose distinct racing kernels");
     cpu_set_t allowed;CPU_ZERO(&allowed);
     if(sched_getaffinity(0,sizeof(allowed),&allowed))throw std::runtime_error("Cannot read CPU affinity");

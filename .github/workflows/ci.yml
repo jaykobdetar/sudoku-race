@@ -9,3 +9,4 @@ jobs:
       - run: python3 tools/build.py --static-tables --static-cover --fine --integrated
       - run: python3 tools/smoke.py ./sudoku
       - run: python3 tools/test_uniqueness.py ./sudoku
+      - run: python3 tools/test_poll_paths.py .build

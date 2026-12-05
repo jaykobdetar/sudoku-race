@@ -1,5 +1,6 @@
 # Compiler optimization experiments
 
+> Historical measurements. See [the timing correction and native rerun](COMPILER-TIMING-CORRECTION.md). Some elapsed timings below were quantized by CPython timeout polling; use the native rerun for small performance differences.
 **Keep the existing default.** These are opt-in recipes, not default speedups. All binaries passed the same correctness checks; none showed a reproducible improvement overall on the held-out timing runs.
 
 ## Results on the Ryzen 7 5800X

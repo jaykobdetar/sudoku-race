@@ -80,7 +80,9 @@ def main():
                 for label in order:
                     with ex.open('rb') as fd, open(os.devnull,'wb') as out:
                         t=time.monotonic_ns()
-                        subprocess.run([arms[label],*MODES[mode]],stdin=fd,stdout=out,check=True,timeout=180)
+                        # Timed waitpid must block. CPython's timeout polling can add tens of ms.
+                        # For a hard deadline, wrap the entire benchmark in an external watchdog.
+                        subprocess.run([arms[label],*MODES[mode]],stdin=fd,stdout=out,check=True)
                         dt=time.monotonic_ns()-t
                     key=(p.stem,mode,label);results.setdefault(key,[]).append(dt/len(rows)/repeat)
                     print(json.dumps(dict(lap=lap+1,dataset=p.stem,mode=mode,arm=label,unique_rows=len(rows),repeats=repeat,ns=dt)),file=log,flush=True)

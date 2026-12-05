@@ -3,7 +3,7 @@
 #include <iostream>
 #include <string>
 
-extern "C" int count_challenger(const unsigned char*);
+#include "solo_challenger.hpp"
 
 namespace uniqueness {
 using Board=std::array<unsigned char,81>;
@@ -37,7 +37,7 @@ inline int uniqueness_entry(int argc,char** argv) {
             std::cout<<"INVALID\n";
             invalid=true;
         } else {
-            const int count=count_challenger(board.data());
+            const int count=count_challenger_solo(board.data());
             if(count<0 || count>2) {
                 std::cerr<<"Sudoku count failed\n";
                 return 1;

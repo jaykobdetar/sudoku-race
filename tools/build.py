@@ -17,6 +17,8 @@ def build(args):
     out=args.output.resolve();out.parent.mkdir(parents=True,exist_ok=True)
     rust=os.environ.get('RUSTC','rustc');cxx=os.environ.get('CXX','g++')
     pgo=args.pgo
+    if args.no_polls and not args.objects_only:
+        raise ValueError('--no-polls is for objects-only benchmarks; an executable still needs race cancellation')
     if pgo and args.kernel_lto!='off':raise ValueError('PGO and cross-language LTO were validated separately; do not combine the modes')
     if pgo and (args.asan or args.tsan or args.testing or args.queue_experiment or not args.integrated):
         raise ValueError('PGO requires the normal integrated build without sanitizer/test/queue options')
@@ -95,14 +97,24 @@ def build(args):
         if args.kernel_lto == 'full':
             kcc+=['-flto=full']
             krs+=['-Clinker-plugin-lto']
+    # Keep compiler-experiment controls and existing standalone objects comparable.
+    # A production executable links two isolated Challenger copies: only the
+    # specialized one removes polls, and only non-racing callers may use it.
+    solo_enabled=(not (args.single_core_polls or args.objects_only or args.testing or
+                        args.queue_experiment or pgo) and args.kernel_lto=='off')
     objs=[]
-    for kernel in ('challenger','old','scalar','tdoku'):
+    kernels=[('challenger',False),('old',False),('scalar',False),('tdoku',False)]
+    if solo_enabled:kernels.append(('challenger',True))
+    for kernel,solo in kernels:
         d=SRC/kernel
+        object_name='solo-challenger' if solo else kernel
+        kernel_cc=[*kcc,'-DRACE_NO_POLLS'] if solo else kcc
+        kernel_rs=[*krs,'--cfg','race_no_polls'] if solo else krs
         files=[f for f in d.rglob('*') if f.is_file()]
-        key=stamp([SRC/'cancellation.hpp',*files],[*vers,*map(str,kcc),*map(str,krs),*([pgo_id] if pgo else []),*(klink if args.kernel_lto!='off' else []),'v2-partial-4' if kernel=='challenger' else 'v2-partial-3'])
-        dest=work/(kernel+'-'+key[:16]+'.o')
+        key=stamp([SRC/'cancellation.hpp',*files],[*vers,*map(str,kernel_cc),*map(str,kernel_rs),*([pgo_id] if pgo else []),*(klink if args.kernel_lto!='off' else []),'v2-partial-4' if kernel=='challenger' else 'v2-partial-3'])
+        dest=work/(object_name+'-'+key[:16]+'.o')
         if not dest.exists():
-            print('Building',kernel,flush=True)
+            print('Building',object_name,flush=True)
             if gcc_pgo:
                 stable=work/'profile-objects'/kernel
                 stable.mkdir(parents=True,exist_ok=True)
@@ -112,11 +124,11 @@ def build(args):
                 t=Path(tmpname);native=[]
                 cpp=sorted(d.glob('*_bridge.cpp')) if kernel!='tdoku' else [d/'entry.cpp',d/'util.cc',d/'solver_dpll_triad_simd.cc']
                 for f in cpp:
-                    obj=t/(f.stem+'.o');call([*kcc,'-I',d,'-c',f,'-o',obj]);native.append(obj)
+                    obj=t/(f.stem+'.o');call([*kernel_cc,'-I',d,'-c',f,'-o',obj]);native.append(obj)
                 if kernel!='tdoku':
                     rlib=t/'libfastdoku.rlib';static=t/'libkernel.a'
-                    call([*krs,'--crate-name','fastdoku','--crate-type','rlib',d/'src/lib.rs','-o',rlib])
-                    call([*krs,'--crate-name',kernel+'_kernel','--crate-type','staticlib','--extern','fastdoku='+str(rlib),d/'entry.rs','-o',static])
+                    call([*kernel_rs,'--crate-name','fastdoku','--crate-type','rlib',d/'src/lib.rs','-o',rlib])
+                    call([*kernel_rs,'--crate-name',kernel+'_kernel','--crate-type','staticlib','--extern','fastdoku='+str(rlib),d/'entry.rs','-o',static])
                     native.append(static)
                 entry='race_'+kernel
                 extras=['count_challenger'] if kernel=='challenger' else []
@@ -141,13 +153,25 @@ def build(args):
         if not scoped.exists():
             provisional=work/(scoped.name+'.part')
             call(['ld','-r','--force-group-allocation',dest,'-o',provisional])
-            call(['objcopy','--keep-global-symbol=race_'+kernel,*(['--keep-global-symbol=count_challenger'] if kernel=='challenger' else []),provisional,scoped]);provisional.unlink()
+            exports=['--keep-global-symbol=race_'+kernel,*(['--keep-global-symbol=count_challenger'] if kernel=='challenger' else [])]
+            if solo:
+                # Keep the original names global before renaming. GNU objcopy
+                # applies a rename before symbol filtering if given both at once.
+                call(['objcopy',*exports,provisional])
+                call(['objcopy','--redefine-sym=race_challenger=solve_challenger_solo',
+                      '--redefine-sym=count_challenger=count_challenger_solo',provisional,scoped])
+            else:
+                call(['objcopy',*exports,provisional,scoped])
+            provisional.unlink()
+        if solo and 'sudoku_race_poll' in subprocess.check_output(['nm','-u',scoped],text=True):
+            raise RuntimeError('The solo challenger references a cancellation poll')
         objs.append(scoped)
     if args.objects_only:return
     front=(P/'variants/queue') if args.queue_experiment else SRC
     cpp=[front/'race.cpp',SRC/'cancellation.cpp',SRC/'verify_codes.cpp']
     if args.testing:cpp += [front/'safety.cpp',SRC/'breed.cpp',P/'oracle.cpp']
     flags=[cxx,'-std=c++17','-O3','-DNDEBUG','-march=native','-pthread','-Wl,--gc-sections','-Wl,-z,noexecstack','-fvisibility=hidden']
+    if solo_enabled:flags+=['-DSUDOKU_SOLO_CHALLENGER']
     if split_driver:flags+=['-fno-gnu-unique']
     if args.bolt_ready:flags+=['-Wl,--emit-relocs']
     if args.queue_experiment:flags+=['-I',SRC]
@@ -203,4 +227,6 @@ if __name__=='__main__':
     pa.add_argument('--kernel-lto',choices=['off','control','full'],default='off',
                     help='internal experimental Clang Rust link-time control or LTO (default: GNU kernels)')
     pa.add_argument('--bolt-ready',action='store_true',help='Retain ELF symbols and relocations for optional BOLT processing')
+    pa.add_argument('--single-core-polls',action='store_true',
+                    help='Use the poll-capable kernel everywhere as a benchmark control')
     build(pa.parse_args())

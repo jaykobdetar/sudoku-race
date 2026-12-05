@@ -35,9 +35,11 @@ Times sum the median results per dataset. Both programs agreed on every uniquene
 
 Read the [full results](docs/BENCHMARK.md), [method](docs/METHOD.md), and [replay guide](bench/README.md).
 
+The normal build omits polling for the non-racing Challenger, uniqueness checks, and independent bulk workers. The race-enabled solver retains cancellation.
+
 ## Optional compiler experiments
 
-[PGO, cross-language LTO, and BOLT](docs/COMPILER-EXPERIMENTS.md) are available as opt-in builds. None showed a reproducible overall speedup on the held-out Ryzen tests, so the default build is unchanged.
+[PGO, cross-language LTO, and BOLT](docs/COMPILER-EXPERIMENTS.md) are available as opt-in builds. The [corrected native rerun](docs/COMPILER-TIMING-CORRECTION.md) avoids CPython’s timeout-wait bias. None of the compiler treatments replaced the normal build.
 
 ## Licensing and credits
 

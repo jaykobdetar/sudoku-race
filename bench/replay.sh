@@ -18,7 +18,7 @@ test "$head" = 93250e411ae862cded2a21f8ebd397882485458b
 test -z "$(git -C "$fastsrc" status --porcelain --untracked-files=no)"
 # Build the exact two source configurations used in the measurement.
 args=(--static-tables --static-cover --fine --integrated)
-python3 "$root/tools/build.py" "${args[@]}" --work "$work/solver-objects" --output "$work/sudoku"
+python3 "$root/tools/build.py" "${args[@]}" --single-core-polls --work "$work/solver-objects" --output "$work/sudoku"
 mkdir -p "$work/predecessor"
 cp -r "$root/src" "$root/tools" "$root/variants" "$work/predecessor/"
 # Use the build script from the published first benchmark, not newer optional flags.
