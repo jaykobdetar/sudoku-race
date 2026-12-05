@@ -35,6 +35,10 @@ Times sum the median results per dataset. Both programs agreed on every uniquene
 
 Read the [full results](docs/BENCHMARK.md), [method](docs/METHOD.md), and [replay guide](bench/README.md).
 
+## Optional compiler experiments
+
+[PGO, cross-language LTO, and BOLT](docs/COMPILER-EXPERIMENTS.md) are available as opt-in builds. None showed a reproducible overall speedup on the held-out Ryzen tests, so the default build is unchanged.
+
 ## Licensing and credits
 
 Original project contributions, including agent-authored additions, are available under the [MIT License](LICENSE-MIT), to the extent the project holds rights in them. This does not relicense upstream material.

@@ -1,0 +1,222 @@
+{
+  "train-puzzles0_kaggle.txt": {
+    "boards": 8921,
+    "sha256": "0bd22aadedbe2dfa8f71fc994fbc3ac6adff8acb3e70faa4a75f6a0b2c4accf7"
+  },
+  "train-puzzles1_unbiased.txt": {
+    "boards": 8850,
+    "sha256": "3cd25918c01b89b585709c1c4509281e12e7f6f836470dc8b7bb37c6ae6c97d2"
+  },
+  "train-puzzles2_17_clue.txt": {
+    "boards": 8915,
+    "sha256": "4c6a400d9a230c48cce46343966acf3cf46647736a0d8988d2b6f0a6721bd774"
+  },
+  "train-puzzles3_magictour_top1465.txt": {
+    "boards": 732,
+    "sha256": "9cb8403d3beee3aec52e7581388d77761962264c04492f5556d987147f963bb0"
+  },
+  "train-puzzles4_forum_hardest_1905.txt": {
+    "boards": 9007,
+    "sha256": "634f70364b2257129883f9cd1143da155502073ecf3e99f29f4d6db163eb9d50"
+  },
+  "train-puzzles5_forum_hardest_1905_11+.txt": {
+    "boards": 8933,
+    "sha256": "55c43502129562ff17a5e097f1bdb17c008ff2a6f7d2254b32efbe9cb82b15c8"
+  },
+  "train-puzzles6_forum_hardest_1106.txt": {
+    "boards": 196,
+    "sha256": "b6166fca8de1733effeb56e90e1c76f014b9aaf7e8cfae7a8fbdeca8265306e4"
+  },
+  "train-puzzles7_serg_benchmark.txt": {
+    "boards": 5100,
+    "sha256": "d19513c91bf79b143ab6fb1684f438efcc11d38e625894a30e9cc00e87ebf0ef"
+  },
+  "train-puzzles8_gen_puzzles.txt": {
+    "boards": 8954,
+    "sha256": "2ff4e036b71c3050eb3c7cfe7e2013bf9d214055197e50197a12d88543a21522"
+  },
+  "validation-puzzles0_kaggle.txt": {
+    "boards": 3645,
+    "sha256": "6e5f33479b69d2c21bb5c9d76bb3bbce619596ddd17204ed750d3ad15f85a857",
+    "counts": {
+      "0": 0,
+      "1": 3645,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "validation-puzzles1_unbiased.txt": {
+    "boards": 3565,
+    "sha256": "09d643a92f2f93963a9c49067a978bab015f62a300d276024a59d36345cde666",
+    "counts": {
+      "0": 0,
+      "1": 3565,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "validation-puzzles2_17_clue.txt": {
+    "boards": 3648,
+    "sha256": "f84e1543a5b5bbfa962f5aa21f817d1a169e7461760ffe2c21b77cd115ea2742",
+    "counts": {
+      "0": 0,
+      "1": 3648,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "validation-puzzles3_magictour_top1465.txt": {
+    "boards": 302,
+    "sha256": "c39882510ce3928d0f457995d83ba2ee7f44849c0d9d30ac248e0ddd31409578",
+    "counts": {
+      "0": 0,
+      "1": 302,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "validation-puzzles4_forum_hardest_1905.txt": {
+    "boards": 3626,
+    "sha256": "e9e84b9ea8b89e61fa040c854faf449e089c893c0c0d4153635c7662bec04099",
+    "counts": {
+      "0": 0,
+      "1": 3626,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "validation-puzzles5_forum_hardest_1905_11+.txt": {
+    "boards": 3564,
+    "sha256": "3f9fdedd37b1326fe752826b15d2a49060ff5d0725f6a0580e13495672ff7558",
+    "counts": {
+      "0": 0,
+      "1": 3564,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "validation-puzzles6_forum_hardest_1106.txt": {
+    "boards": 79,
+    "sha256": "5e031ac4c06488e387a900ff76127639558c87d4f2ccdcd0d92404a493318a06",
+    "counts": {
+      "0": 0,
+      "1": 79,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "validation-puzzles7_serg_benchmark.txt": {
+    "boards": 1964,
+    "sha256": "bc9797b07bcef8e98a56de6e949bc29639a6e3a94c1ae826c07427594eab0e4c",
+    "counts": {
+      "0": 0,
+      "1": 0,
+      "2": 1964
+    },
+    "exact_cover_checked": true
+  },
+  "validation-puzzles8_gen_puzzles.txt": {
+    "boards": 3626,
+    "sha256": "ae806aa8672ffd14c2648e59e812191d75fa20520a4978edddda8bbd61e20bdc",
+    "counts": {
+      "0": 3523,
+      "1": 3,
+      "2": 100
+    },
+    "exact_cover_checked": true
+  },
+  "holdout-puzzles0_kaggle.txt": {
+    "boards": 5434,
+    "sha256": "ab656a25f1ea905a5381a4fe39b3c4cf949e6ebc508c27c2ccb3405a6ba438f3",
+    "counts": {
+      "0": 0,
+      "1": 5434,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "holdout-puzzles1_unbiased.txt": {
+    "boards": 5585,
+    "sha256": "06cb938d39bd24f8f7856d88fcd79e75a093c9bdfe8c896f24d8dc39aef9cc9e",
+    "counts": {
+      "0": 0,
+      "1": 5585,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "holdout-puzzles2_17_clue.txt": {
+    "boards": 5437,
+    "sha256": "a82e06c02630f8c4a6bc395ed821e1b1c1c52f454d0668ef81a57d7ba1686b20",
+    "counts": {
+      "0": 0,
+      "1": 5437,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "holdout-puzzles3_magictour_top1465.txt": {
+    "boards": 431,
+    "sha256": "7a52c2906f571f8b1aabc989fa95ac094b1013b13f24f509263c86800b960230",
+    "counts": {
+      "0": 0,
+      "1": 431,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "holdout-puzzles4_forum_hardest_1905.txt": {
+    "boards": 5367,
+    "sha256": "b003f82ad909fd217012c74bb3de8c7e992dfed9c9a31ba556caf0b2ac102567",
+    "counts": {
+      "0": 0,
+      "1": 5367,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "holdout-puzzles5_forum_hardest_1905_11+.txt": {
+    "boards": 5503,
+    "sha256": "2188f7e85a58d440810309740caa526ec5ce8e44de003bcefed2430bb7b89ae4",
+    "counts": {
+      "0": 0,
+      "1": 5503,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "holdout-puzzles6_forum_hardest_1106.txt": {
+    "boards": 100,
+    "sha256": "bd9d2d6d39787f3e8e948cd3ce6d8155197cf93eb880ee9dc31b73f35377680b",
+    "counts": {
+      "0": 0,
+      "1": 100,
+      "2": 0
+    },
+    "exact_cover_checked": true
+  },
+  "holdout-puzzles7_serg_benchmark.txt": {
+    "boards": 2930,
+    "sha256": "979c5e38b18c5e54ad6242b4c6ae4cc8141c546a3f6a49feb3208a695a98f4fb",
+    "counts": {
+      "0": 0,
+      "1": 0,
+      "2": 2930
+    },
+    "exact_cover_checked": true
+  },
+  "holdout-puzzles8_gen_puzzles.txt": {
+    "boards": 5419,
+    "sha256": "ef1bcf6c2a9293ef516ecb749489dde0d128124e5b31dcb982c0f46545487549",
+    "counts": {
+      "0": 5270,
+      "1": 11,
+      "2": 138
+    },
+    "exact_cover_checked": true
+  },
+  "training-mix.txt": {
+    "boards": 59516,
+    "sha256": "81601709710f211e133b7494eecd8eca98c9809cf62f036287eaed69f8c2c342"
+  }
+}

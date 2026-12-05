@@ -21,6 +21,8 @@ args=(--static-tables --static-cover --fine --integrated)
 python3 "$root/tools/build.py" "${args[@]}" --work "$work/solver-objects" --output "$work/sudoku"
 mkdir -p "$work/predecessor"
 cp -r "$root/src" "$root/tools" "$root/variants" "$work/predecessor/"
+# Use the build script from the published first benchmark, not newer optional flags.
+git -C "$root" show 27de70966a6fb193c862887bd79ae79b5d760f6d:tools/build.py > "$work/predecessor/tools/build.py"
 (cd "$work/predecessor" && git apply --check "$root/bench/first-solver-baseline.patch" && git apply "$root/bench/first-solver-baseline.patch")
 python3 "$work/predecessor/tools/build.py" "${args[@]}" --work "$work/first-objects" --objects-only
 g++ -std=c++17 -O3 -march=native -Wl,--gc-sections -Wl,-z,noexecstack match.cpp "$root/src/cancellation.cpp" "$work"/first-objects/challenger-*.isolated.o -pthread -ldl -lm -o "$work/first"

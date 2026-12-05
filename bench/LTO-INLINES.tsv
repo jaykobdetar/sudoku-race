@@ -1,0 +1,4 @@
+challenger-lto-inline.yml	Rust -> C++	observe_root	read_root_values
+challenger-lto-inline.yml	Rust -> C++	race_challenger	solve_linear_chart
+challenger-lto-inline.yml	Rust -> C++	race_challenger	solve_anchor_pair
+challenger-lto-inline.yml	Rust -> C++	race_challenger	solve_anchor_pair
