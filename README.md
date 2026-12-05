@@ -33,7 +33,7 @@ Against fastdoku's pinned build, using its recommended profile-guided optimizati
 
 Times sum the median results per dataset. Both programs agreed on every uniqueness classification. The stock fastdoku check command also verifies a witness on unique puzzles, so the matched count is the fairer engine comparison. These measurements don't establish a ranking on other CPUs.
 
-Read the [full results](docs/BENCHMARK.md), [method](docs/METHOD.md), and [replay guide](bench/README.md).
+Read the [full results](docs/BENCHMARK.md), [method](docs/METHOD.md), and [replay guide](bench/README.md). A separate matched first-solution run took 25.97 seconds for the released one-core solver, 30.51 for exact Tdoku PR #14, and 37.05 for fastdoku PGO. [Per-collection results](docs/BENCHMARK.md#first-solution-against-tdoku-pr-14)
 
 The [matched search-rule study](docs/SEARCH-RULES.md) compares the released solver with Tdoku PR #14 and two experimental changes. The fastest variant on the weighted public benchmark lost on fresh puzzles, so it did not replace the default.
 

@@ -1,0 +1,74 @@
+{
+  "puzzles0_kaggle.txt": {
+    "grids": 100000,
+    "sat": 100000,
+    "unique": 100000,
+    "labels_sha256": "6d03b827dd6c0898e82bdd7329d8b99e022118194ab8543d4dbe771b7749ee8a",
+    "unique_hash": "46b00508e0fda5a5",
+    "fast_hash": "ad467cf9ef7b03e8"
+  },
+  "puzzles1_unbiased.txt": {
+    "grids": 1000000,
+    "sat": 1000000,
+    "unique": 1000000,
+    "labels_sha256": "0459fc92d58c974a1ef73f41888446e46a5e90bf75b761158136beec10bf02a3",
+    "unique_hash": "65009317a1b0cfd",
+    "fast_hash": "4cab93a4d4bedaec"
+  },
+  "puzzles2_17_clue.txt": {
+    "grids": 49158,
+    "sat": 49158,
+    "unique": 49158,
+    "labels_sha256": "177010233f7a908fd8dbb847839afe988a486eda663e24626f19cd398905c4a2",
+    "unique_hash": "31099c47dc8effa4",
+    "fast_hash": "c80593d6b6042522"
+  },
+  "puzzles3_magictour_top1465.txt": {
+    "grids": 1465,
+    "sat": 1465,
+    "unique": 1465,
+    "labels_sha256": "4663b7da9f3fcfdca30d38cbbe8904acdf0650790b1e20fb6f8a4d193bc0fc77",
+    "unique_hash": "58a13ce6f721c37e",
+    "fast_hash": "7df14789765fd72d"
+  },
+  "puzzles4_forum_hardest_1905.txt": {
+    "grids": 2135371,
+    "sat": 2135371,
+    "unique": 2135371,
+    "labels_sha256": "5f8bf422bf36a73f2f851a1b929f08e774f29726287542c99eae674aaf09eae4",
+    "unique_hash": "3627bbc3cd932bbd",
+    "fast_hash": "8a6679b11bb7f94b"
+  },
+  "puzzles5_forum_hardest_1905_11+.txt": {
+    "grids": 48766,
+    "sat": 48766,
+    "unique": 48766,
+    "labels_sha256": "d943677bda89d49e0881d03feaaad3c985000c5b5b94d0288ef248177a7c7ff8",
+    "unique_hash": "79fb0f9fc6696614",
+    "fast_hash": "6630197d2b98a326"
+  },
+  "puzzles6_forum_hardest_1106.txt": {
+    "grids": 375,
+    "sat": 375,
+    "unique": 375,
+    "labels_sha256": "f2bef9fa5c9491be36eef674a6a11a8428d7e4fda2a6e48ae6fb854b827fb109",
+    "unique_hash": "98a6d4bb2c0a2889",
+    "fast_hash": "8297a4bc02e6dc97"
+  },
+  "puzzles7_serg_benchmark.txt": {
+    "grids": 10000,
+    "sat": 10000,
+    "unique": 0,
+    "labels_sha256": "f372ac2a1567bdb11088e00e178edd8587fd54a214fa1ef22ee942ce80ebd072",
+    "unique_hash": "cbf29ce484222325",
+    "fast_hash": "2ae4640b1b662c4c"
+  },
+  "puzzles8_gen_puzzles.txt": {
+    "grids": 500000,
+    "sat": 13549,
+    "unique": 763,
+    "labels_sha256": "b8bdf17887490b91a29230f6bef105e3d7f4ee7d0df4bd887f143a115be98b21",
+    "unique_hash": "e8c246be0bcd219d",
+    "fast_hash": "ee1cad352696d299"
+  }
+}
