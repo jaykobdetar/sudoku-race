@@ -1,0 +1,11 @@
+This project includes modified code from:
+* fastdoku, copyright (c) 2026 rocketbombs, BSD 2-Clause:
+  https://github.com/rocketbombs/fastdoku
+* Tdoku, copyright (c) 2019 Tom Dillon, BSD 2-Clause:
+  https://github.com/t-dillon/tdoku
+
+See LICENSE, LICENSE-Tdoku, and the upstream notices and licenses retained
+under src/. The general, predecessor, and scalar kernels build on fastdoku
+and credit Tdoku and the JCZSolve algorithm family as described there.
+The cooperative race and bulk dispatcher are this project's additions.
+No external puzzle corpus, trained lookup, research ledger, or binary is shipped.

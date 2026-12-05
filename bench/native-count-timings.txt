@@ -1,0 +1,69 @@
+   Compiling fastdoku v0.1.0 (<local-build-path>)
+warning: fastdoku.eb6f93119677475e-cgu.0: function control flow change detected (hash mismatch) _ZN8fastdoku4main17hadfacc0ba82ab64dE Hash = 50705967842038510 up to 22340856 count discarded
+
+warning: `fastdoku` (bin "fastdoku") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 3.16s
+pass=1 ours puzzles0_kaggle.txt 115.634 ns/board [100000 puzzles, 0 zero, 100000 unique, 0 multiple, 1t, best/3, sum 6622b3c7868daa00]
+pass=1 fastdoku puzzles0_kaggle.txt 435.324 ns/board [100000 puzzles, 0 zero, 100000 unique, 0 multiple, 1t, best/3, sum 6622b3c7868daa00]
+pass=1 fastdoku puzzles1_unbiased.txt 1463.357 ns/board [1000000 puzzles, 0 zero, 1000000 unique, 0 multiple, 1t, best/3, sum 5cc7fcb02be0a400]
+pass=1 ours puzzles1_unbiased.txt 1593.213 ns/board [1000000 puzzles, 0 zero, 1000000 unique, 0 multiple, 1t, best/3, sum 5cc7fcb02be0a400]
+pass=1 ours puzzles2_17_clue.txt 1133.617 ns/board [49158 puzzles, 0 zero, 49158 unique, 0 multiple, 1t, best/3, sum 531dc8d9d24f6860]
+pass=1 fastdoku puzzles2_17_clue.txt 1391.369 ns/board [49158 puzzles, 0 zero, 49158 unique, 0 multiple, 1t, best/3, sum 531dc8d9d24f6860]
+pass=1 fastdoku puzzles3_magictour_top1465.txt 6758.298 ns/board [1465 puzzles, 0 zero, 1465 unique, 0 multiple, 1t, best/3, sum 43e4e778a614e481]
+pass=1 ours puzzles3_magictour_top1465.txt 6594.066 ns/board [1465 puzzles, 0 zero, 1465 unique, 0 multiple, 1t, best/3, sum 43e4e778a614e481]
+   Compiling fastdoku v0.1.0 (<local-build-path>)
+warning: fastdoku.eb6f93119677475e-cgu.0: function control flow change detected (hash mismatch) _ZN8fastdoku4main17hadfacc0ba82ab64dE Hash = 50705967842038510 up to 22340856 count discarded
+
+warning: `fastdoku` (bin "fastdoku") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 2.73s
+pass=1 ours puzzles4_forum_hardest_1905.txt 22782.393 ns/board [2135371 puzzles, 0 zero, 2135371 unique, 0 multiple, 1t, best/3, sum 8331841db6550f61]
+pass=1 fastdoku puzzles4_forum_hardest_1905.txt 29305.716 ns/board [2135371 puzzles, 0 zero, 2135371 unique, 0 multiple, 1t, best/3, sum 8331841db6550f61]
+pass=1 fastdoku puzzles5_forum_hardest_1905_11+.txt 35290.732 ns/board [48766 puzzles, 0 zero, 48766 unique, 0 multiple, 1t, best/3, sum 42b5dd5421d15fe0]
+pass=1 ours puzzles5_forum_hardest_1905_11+.txt 29078.217 ns/board [48766 puzzles, 0 zero, 48766 unique, 0 multiple, 1t, best/3, sum 42b5dd5421d15fe0]
+pass=1 ours puzzles6_forum_hardest_1106.txt 43545.416 ns/board [375 puzzles, 0 zero, 375 unique, 0 multiple, 1t, best/3, sum f8e8ceaf6831cca1]
+pass=1 fastdoku puzzles6_forum_hardest_1106.txt 55760.757 ns/board [375 puzzles, 0 zero, 375 unique, 0 multiple, 1t, best/3, sum f8e8ceaf6831cca1]
+pass=1 fastdoku puzzles7_serg_benchmark.txt 1292.760 ns/board [10000 puzzles, 0 zero, 0 unique, 10000 multiple, 1t, best/3, sum d18de2f7f01b2200]
+pass=1 ours puzzles7_serg_benchmark.txt 1966.954 ns/board [10000 puzzles, 0 zero, 0 unique, 10000 multiple, 1t, best/3, sum d18de2f7f01b2200]
+pass=1 ours puzzles8_gen_puzzles.txt 121.637 ns/board [500000 puzzles, 486451 zero, 763 unique, 12786 multiple, 1t, best/3, sum 33137e4c06a29d1f]
+pass=1 fastdoku puzzles8_gen_puzzles.txt 158.303 ns/board [500000 puzzles, 486451 zero, 763 unique, 12786 multiple, 1t, best/3, sum 33137e4c06a29d1f]
+pass=2 fastdoku puzzles1_unbiased.txt 1585.978 ns/board [1000000 puzzles, 0 zero, 1000000 unique, 0 multiple, 1t, best/3, sum 5cc7fcb02be0a400]
+pass=2 ours puzzles1_unbiased.txt 1595.927 ns/board [1000000 puzzles, 0 zero, 1000000 unique, 0 multiple, 1t, best/3, sum 5cc7fcb02be0a400]
+pass=2 ours puzzles2_17_clue.txt 1129.715 ns/board [49158 puzzles, 0 zero, 49158 unique, 0 multiple, 1t, best/3, sum 531dc8d9d24f6860]
+pass=2 fastdoku puzzles2_17_clue.txt 1400.083 ns/board [49158 puzzles, 0 zero, 49158 unique, 0 multiple, 1t, best/3, sum 531dc8d9d24f6860]
+pass=2 fastdoku puzzles3_magictour_top1465.txt 6655.561 ns/board [1465 puzzles, 0 zero, 1465 unique, 0 multiple, 1t, best/3, sum 43e4e778a614e481]
+pass=2 ours puzzles3_magictour_top1465.txt 6586.954 ns/board [1465 puzzles, 0 zero, 1465 unique, 0 multiple, 1t, best/3, sum 43e4e778a614e481]
+pass=2 ours puzzles4_forum_hardest_1905.txt 22895.503 ns/board [2135371 puzzles, 0 zero, 2135371 unique, 0 multiple, 1t, best/3, sum 8331841db6550f61]
+pass=2 fastdoku puzzles4_forum_hardest_1905.txt 29297.787 ns/board [2135371 puzzles, 0 zero, 2135371 unique, 0 multiple, 1t, best/3, sum 8331841db6550f61]
+pass=2 fastdoku puzzles5_forum_hardest_1905_11+.txt 35250.447 ns/board [48766 puzzles, 0 zero, 48766 unique, 0 multiple, 1t, best/3, sum 42b5dd5421d15fe0]
+pass=2 ours puzzles5_forum_hardest_1905_11+.txt 29202.732 ns/board [48766 puzzles, 0 zero, 48766 unique, 0 multiple, 1t, best/3, sum 42b5dd5421d15fe0]
+pass=2 ours puzzles6_forum_hardest_1106.txt 43658.568 ns/board [375 puzzles, 0 zero, 375 unique, 0 multiple, 1t, best/3, sum f8e8ceaf6831cca1]
+pass=2 fastdoku puzzles6_forum_hardest_1106.txt 55689.152 ns/board [375 puzzles, 0 zero, 375 unique, 0 multiple, 1t, best/3, sum f8e8ceaf6831cca1]
+pass=2 fastdoku puzzles7_serg_benchmark.txt 1284.855 ns/board [10000 puzzles, 0 zero, 0 unique, 10000 multiple, 1t, best/3, sum d18de2f7f01b2200]
+pass=2 ours puzzles7_serg_benchmark.txt 1872.690 ns/board [10000 puzzles, 0 zero, 0 unique, 10000 multiple, 1t, best/3, sum d18de2f7f01b2200]
+pass=2 ours puzzles8_gen_puzzles.txt 121.651 ns/board [500000 puzzles, 486451 zero, 763 unique, 12786 multiple, 1t, best/3, sum 33137e4c06a29d1f]
+pass=2 fastdoku puzzles8_gen_puzzles.txt 155.385 ns/board [500000 puzzles, 486451 zero, 763 unique, 12786 multiple, 1t, best/3, sum 33137e4c06a29d1f]
+pass=2 fastdoku puzzles0_kaggle.txt 437.030 ns/board [100000 puzzles, 0 zero, 100000 unique, 0 multiple, 1t, best/3, sum 6622b3c7868daa00]
+pass=2 ours puzzles0_kaggle.txt 115.844 ns/board [100000 puzzles, 0 zero, 100000 unique, 0 multiple, 1t, best/3, sum 6622b3c7868daa00]
+pass=3 ours puzzles2_17_clue.txt 1132.780 ns/board [49158 puzzles, 0 zero, 49158 unique, 0 multiple, 1t, best/3, sum 531dc8d9d24f6860]
+pass=3 fastdoku puzzles2_17_clue.txt 1391.330 ns/board [49158 puzzles, 0 zero, 49158 unique, 0 multiple, 1t, best/3, sum 531dc8d9d24f6860]
+pass=3 fastdoku puzzles3_magictour_top1465.txt 6658.448 ns/board [1465 puzzles, 0 zero, 1465 unique, 0 multiple, 1t, best/3, sum 43e4e778a614e481]
+pass=3 ours puzzles3_magictour_top1465.txt 6621.692 ns/board [1465 puzzles, 0 zero, 1465 unique, 0 multiple, 1t, best/3, sum 43e4e778a614e481]
+   Compiling fastdoku v0.1.0 (<local-build-path>)
+warning: fastdoku.eb6f93119677475e-cgu.0: function control flow change detected (hash mismatch) _ZN8fastdoku4main17hadfacc0ba82ab64dE Hash = 50705967842038510 up to 22340856 count discarded
+
+warning: `fastdoku` (bin "fastdoku") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 2.81s
+pass=3 ours puzzles4_forum_hardest_1905.txt 22784.832 ns/board [2135371 puzzles, 0 zero, 2135371 unique, 0 multiple, 1t, best/3, sum 8331841db6550f61]
+pass=3 fastdoku puzzles4_forum_hardest_1905.txt 29316.117 ns/board [2135371 puzzles, 0 zero, 2135371 unique, 0 multiple, 1t, best/3, sum 8331841db6550f61]
+pass=3 fastdoku puzzles5_forum_hardest_1905_11+.txt 35294.506 ns/board [48766 puzzles, 0 zero, 48766 unique, 0 multiple, 1t, best/3, sum 42b5dd5421d15fe0]
+pass=3 ours puzzles5_forum_hardest_1905_11+.txt 29201.308 ns/board [48766 puzzles, 0 zero, 48766 unique, 0 multiple, 1t, best/3, sum 42b5dd5421d15fe0]
+pass=3 ours puzzles6_forum_hardest_1106.txt 43656.835 ns/board [375 puzzles, 0 zero, 375 unique, 0 multiple, 1t, best/3, sum f8e8ceaf6831cca1]
+pass=3 fastdoku puzzles6_forum_hardest_1106.txt 55646.936 ns/board [375 puzzles, 0 zero, 375 unique, 0 multiple, 1t, best/3, sum f8e8ceaf6831cca1]
+pass=3 fastdoku puzzles7_serg_benchmark.txt 1272.310 ns/board [10000 puzzles, 0 zero, 0 unique, 10000 multiple, 1t, best/3, sum d18de2f7f01b2200]
+pass=3 ours puzzles7_serg_benchmark.txt 1899.460 ns/board [10000 puzzles, 0 zero, 0 unique, 10000 multiple, 1t, best/3, sum d18de2f7f01b2200]
+pass=3 ours puzzles8_gen_puzzles.txt 121.065 ns/board [500000 puzzles, 486451 zero, 763 unique, 12786 multiple, 1t, best/3, sum 33137e4c06a29d1f]
+pass=3 fastdoku puzzles8_gen_puzzles.txt 156.284 ns/board [500000 puzzles, 486451 zero, 763 unique, 12786 multiple, 1t, best/3, sum 33137e4c06a29d1f]
+pass=3 fastdoku puzzles0_kaggle.txt 436.085 ns/board [100000 puzzles, 0 zero, 100000 unique, 0 multiple, 1t, best/3, sum 6622b3c7868daa00]
+pass=3 ours puzzles0_kaggle.txt 115.764 ns/board [100000 puzzles, 0 zero, 100000 unique, 0 multiple, 1t, best/3, sum 6622b3c7868daa00]
+pass=3 ours puzzles1_unbiased.txt 1599.051 ns/board [1000000 puzzles, 0 zero, 1000000 unique, 0 multiple, 1t, best/3, sum 5cc7fcb02be0a400]
+pass=3 fastdoku puzzles1_unbiased.txt 1465.683 ns/board [1000000 puzzles, 0 zero, 1000000 unique, 0 multiple, 1t, best/3, sum 5cc7fcb02be0a400]

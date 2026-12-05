@@ -1,0 +1,3 @@
+#pragma once
+#define SUDOKU_CALIBRATION_SCALE 1
+#define SUDOKU_CUSTOM_BULK 0

@@ -1,0 +1,11 @@
+name: Build and test
+on: [push, pull_request]
+jobs:
+  linux-x86-64:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustc --version && g++ --version
+      - run: python3 tools/build.py --static-tables --static-cover --fine --integrated
+      - run: python3 tools/smoke.py ./sudoku
+      - run: python3 tools/test_uniqueness.py ./sudoku

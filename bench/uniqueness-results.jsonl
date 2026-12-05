@@ -1,0 +1,27 @@
+{"lap": 1, "corpus": "puzzles0_kaggle", "boards": 100000, "statuses": {"1": 100000}, "seconds": {"general": 0.037355795, "fastdoku": 0.131478246}, "dlx_verified": 512}
+{"lap": 1, "corpus": "puzzles1_unbiased", "boards": 1000000, "statuses": {"1": 1000000}, "seconds": {"fastdoku": 2.916213411, "general": 1.81305578}, "dlx_verified": 512}
+{"lap": 1, "corpus": "puzzles2_17_clue", "boards": 49158, "statuses": {"1": 49158}, "seconds": {"general": 0.063635667, "fastdoku": 0.137700557}, "dlx_verified": 512}
+{"lap": 1, "corpus": "puzzles3_magictour_top1465", "boards": 1465, "statuses": {"1": 1465}, "seconds": {"fastdoku": 0.016093529, "general": 0.011579211}, "dlx_verified": 512}
+{"lap": 1, "corpus": "puzzles4_forum_hardest_1905", "boards": 2135371, "statuses": {"1": 2135371}, "seconds": {"general": 49.094601313, "fastdoku": 88.127400853}, "dlx_verified": 512}
+{"lap": 1, "corpus": "puzzles5_forum_hardest_1905_11+", "boards": 48766, "statuses": {"1": 48766}, "seconds": {"fastdoku": 2.403504119, "general": 1.42726942}, "dlx_verified": 512}
+{"lap": 1, "corpus": "puzzles6_forum_hardest_1106", "boards": 375, "statuses": {"1": 375}, "seconds": {"general": 0.018010175, "fastdoku": 0.030332836}, "dlx_verified": 375}
+{"lap": 1, "corpus": "puzzles7_serg_benchmark", "boards": 10000, "statuses": {"2+": 10000}, "seconds": {"fastdoku": 0.026811115, "general": 0.021760726}, "dlx_verified": 512}
+{"lap": 1, "corpus": "puzzles8_gen_puzzles", "boards": 500000, "statuses": {"0": 486451, "2+": 12786, "1": 763}, "seconds": {"general": 0.150402654, "fastdoku": 0.728304797}, "dlx_verified": 512}
+{"lap": 2, "corpus": "puzzles1_unbiased", "boards": 1000000, "statuses": {"1": 1000000}, "seconds": {"fastdoku": 2.920890557, "general": 1.822079526}, "dlx_verified": 0}
+{"lap": 2, "corpus": "puzzles2_17_clue", "boards": 49158, "statuses": {"1": 49158}, "seconds": {"general": 0.064059575, "fastdoku": 0.136670253}, "dlx_verified": 0}
+{"lap": 2, "corpus": "puzzles3_magictour_top1465", "boards": 1465, "statuses": {"1": 1465}, "seconds": {"fastdoku": 0.016406841, "general": 0.011803307}, "dlx_verified": 0}
+{"lap": 2, "corpus": "puzzles4_forum_hardest_1905", "boards": 2135371, "statuses": {"1": 2135371}, "seconds": {"general": 49.072731606, "fastdoku": 88.035519144}, "dlx_verified": 0}
+{"lap": 2, "corpus": "puzzles5_forum_hardest_1905_11+", "boards": 48766, "statuses": {"1": 48766}, "seconds": {"fastdoku": 2.402962855, "general": 1.427140114}, "dlx_verified": 0}
+{"lap": 2, "corpus": "puzzles6_forum_hardest_1106", "boards": 375, "statuses": {"1": 375}, "seconds": {"general": 0.018550456, "fastdoku": 0.030376001}, "dlx_verified": 0}
+{"lap": 2, "corpus": "puzzles7_serg_benchmark", "boards": 10000, "statuses": {"2+": 10000}, "seconds": {"fastdoku": 0.026438514, "general": 0.022136238}, "dlx_verified": 0}
+{"lap": 2, "corpus": "puzzles8_gen_puzzles", "boards": 500000, "statuses": {"0": 486451, "2+": 12786, "1": 763}, "seconds": {"general": 0.151182972, "fastdoku": 0.718982396}, "dlx_verified": 0}
+{"lap": 2, "corpus": "puzzles0_kaggle", "boards": 100000, "statuses": {"1": 100000}, "seconds": {"fastdoku": 0.131800062, "general": 0.037064535}, "dlx_verified": 0}
+{"lap": 3, "corpus": "puzzles2_17_clue", "boards": 49158, "statuses": {"1": 49158}, "seconds": {"general": 0.063653349, "fastdoku": 0.136368156}, "dlx_verified": 0}
+{"lap": 3, "corpus": "puzzles3_magictour_top1465", "boards": 1465, "statuses": {"1": 1465}, "seconds": {"fastdoku": 0.0162844, "general": 0.011477126}, "dlx_verified": 0}
+{"lap": 3, "corpus": "puzzles4_forum_hardest_1905", "boards": 2135371, "statuses": {"1": 2135371}, "seconds": {"general": 49.147216028, "fastdoku": 87.973960848}, "dlx_verified": 0}
+{"lap": 3, "corpus": "puzzles5_forum_hardest_1905_11+", "boards": 48766, "statuses": {"1": 48766}, "seconds": {"fastdoku": 2.402946381, "general": 1.427475479}, "dlx_verified": 0}
+{"lap": 3, "corpus": "puzzles6_forum_hardest_1106", "boards": 375, "statuses": {"1": 375}, "seconds": {"general": 0.018471001, "fastdoku": 0.030567435}, "dlx_verified": 0}
+{"lap": 3, "corpus": "puzzles7_serg_benchmark", "boards": 10000, "statuses": {"2+": 10000}, "seconds": {"fastdoku": 0.026254042, "general": 0.021653668}, "dlx_verified": 0}
+{"lap": 3, "corpus": "puzzles8_gen_puzzles", "boards": 500000, "statuses": {"0": 486451, "2+": 12786, "1": 763}, "seconds": {"general": 0.150749923, "fastdoku": 0.723314684}, "dlx_verified": 0}
+{"lap": 3, "corpus": "puzzles0_kaggle", "boards": 100000, "statuses": {"1": 100000}, "seconds": {"fastdoku": 0.132576533, "general": 0.03744381}, "dlx_verified": 0}
+{"lap": 3, "corpus": "puzzles1_unbiased", "boards": 1000000, "statuses": {"1": 1000000}, "seconds": {"general": 1.814942285, "fastdoku": 3.025298563}, "dlx_verified": 0}

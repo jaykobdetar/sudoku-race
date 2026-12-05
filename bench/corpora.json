@@ -1,0 +1,110 @@
+{
+  "zip_sha256": "9be0601c721ac4e702e3fe097576f025fcb99b216aabfe9dbea37cac43e6bc4f",
+  "members": {
+    "puzzles0_kaggle": {
+      "member": "data/puzzles0_kaggle",
+      "raw_bytes": 8200049,
+      "records": 100000,
+      "other": {},
+      "comments": [
+        "# From https://www.kaggle.com/bryanpark/sudoku",
+        "#"
+      ],
+      "zero_blank_rows": 0,
+      "sha256": "ca4d3d7a0831bcc2b4f41056656efbfaa785f7321f8039f04fed1beb7b764c74"
+    },
+    "puzzles1_unbiased": {
+      "member": "data/puzzles1_unbiased",
+      "raw_bytes": 82000000,
+      "records": 1000000,
+      "other": {},
+      "comments": [],
+      "zero_blank_rows": 0,
+      "sha256": "07a35f8a9cb394315c0b85bc73fea52ce552f4181acdcd0d550aace171498f40"
+    },
+    "puzzles2_17_clue": {
+      "member": "data/puzzles2_17_clue",
+      "raw_bytes": 4080411,
+      "records": 49158,
+      "other": {},
+      "comments": [
+        "# Originally:  49151 from http://staffhome.ecm.uwa.edu.au/~00013890/sudokumin.php",
+        "#    Updated:  49157 from https://sites.google.com/site/dobrichev/sudoku-puzzle-collections",
+        "#      Added: #49158 from http://forum.enjoysudoku.com/scan-solution-grids-for-17-clues-as-of-blue-t34012-90.html#p282968",
+        "#"
+      ],
+      "zero_blank_rows": 0,
+      "sha256": "0041377124d2982cbfdabfbf3f9ceab7649c975ade3ff731cdeaf799b7ad1b87"
+    },
+    "puzzles3_magictour_top1465": {
+      "member": "data/puzzles3_magictour_top1465",
+      "raw_bytes": 120176,
+      "records": 1465,
+      "other": {},
+      "comments": [
+        "# From http://magictour.free.fr/sudoku.htm",
+        "#"
+      ],
+      "zero_blank_rows": 0,
+      "sha256": "21d82f285082dc0db051f407cf23103af76bf077b368b04bd9e619f2bf6d2c1b"
+    },
+    "puzzles4_forum_hardest_1905": {
+      "member": "data/puzzles4_forum_hardest_1905",
+      "raw_bytes": 175100526,
+      "records": 2135371,
+      "other": {},
+      "comments": [
+        "# From http://forum.enjoysudoku.com/the-hardest-sudokus-new-thread-t6539-600.html#p277835 ph_1905.zip",
+        "#"
+      ],
+      "zero_blank_rows": 0,
+      "sha256": "7f8e287d4f1e3daaa81133628080825f6ee6ef7f4f98d6cc54f55b29e6042f5e"
+    },
+    "puzzles5_forum_hardest_1905_11+": {
+      "member": "data/puzzles5_forum_hardest_1905_11+",
+      "raw_bytes": 3998812,
+      "records": 48766,
+      "other": {},
+      "comments": [],
+      "zero_blank_rows": 0,
+      "sha256": "56236eaf6c7445ea244db3423ec44a102349dbedf6e457af0fcdd3d07cf39996"
+    },
+    "puzzles6_forum_hardest_1106": {
+      "member": "data/puzzles6_forum_hardest_1106",
+      "raw_bytes": 30863,
+      "records": 375,
+      "other": {},
+      "comments": [
+        "# From http://forum.enjoysudoku.com/the-hardest-sudokus-new-thread-t6539.html#p65791 HardestDatabase110626.txt",
+        "#"
+      ],
+      "zero_blank_rows": 0,
+      "sha256": "fb88ac7cfcc462154a41c62262192ccd40255c39db9bd827e5199f1e1660cd17"
+    },
+    "puzzles7_serg_benchmark": {
+      "member": "data/puzzles7_serg_benchmark",
+      "raw_bytes": 830065,
+      "records": 10000,
+      "other": {},
+      "comments": [
+        "# from http://sites.google.com/site/sergsudoku/benchmark.zip",
+        "#"
+      ],
+      "zero_blank_rows": 0,
+      "sha256": "c9f3cbaf03488089a8fe9951b08477975594167e59d18218b9279619d945dee7"
+    },
+    "puzzles8_gen_puzzles": {
+      "member": "data/puzzles8_gen_puzzles",
+      "raw_bytes": 41000064,
+      "records": 500000,
+      "other": {},
+      "comments": [
+        "# from http://www.enjoysudoku.com/gen_puzzles.zip",
+        "# ALLOWZERO",
+        "#"
+      ],
+      "zero_blank_rows": 0,
+      "sha256": "f6cbd2e433afc104a94c96b0c77f167c94f0c205cac6352a53a4ea2207b91631"
+    }
+  }
+}

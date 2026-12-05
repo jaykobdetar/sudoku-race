@@ -1,0 +1,142 @@
+diff --git a/src/challenger/entry.rs b/src/challenger/entry.rs
+index b2df0ff..0bf6a5d 100644
+--- a/src/challenger/entry.rs
++++ b/src/challenger/entry.rs
+@@ -113,20 +113,3 @@ unsafe fn frontier_finish(n:i32,transfer:&[u32;72])->Option<[u8;81]>{
+ }
+ 
+ #[no_mangle] pub unsafe extern "C" fn race_challenger(g:*const [u8;81], out:*mut [u8;81])->i32 {run(g,out,0)}
+-
+-extern "C" {fn grid_count_frontier(g:*const u8,out:*mut u8,planes:*mut u32)->i32;}
+-
+-// The executable supplies 81 decoded cells in 0..=9. Counting never uses
+-// first-solution-only pruning or symmetry breaking.
+-#[no_mangle]
+-pub unsafe extern "C" fn count_challenger(g:*const [u8;81])->i32 {
+-    let mut answer=[0u8;81];
+-    let mut planes=[0u32;27];
+-    match grid_count_frontier(g.cast(),answer.as_mut_ptr(),planes.as_mut_ptr()) {
+-        0=>0,
+-        1=>1,
+-        i32::MIN=>-1,
+-        n if n>=512=>triad::count_solutions(&*g,2) as i32,
+-        _=>triad::count_from_masks(&planes) as i32,
+-    }
+-}
+diff --git a/src/challenger/gridwave_bridge.cpp b/src/challenger/gridwave_bridge.cpp
+index a5589ab..3978537 100644
+--- a/src/challenger/gridwave_bridge.cpp
++++ b/src/challenger/gridwave_bridge.cpp
+@@ -318,8 +318,7 @@ inline int export_state(const V* cells,const V* fixed,uint32_t* dest,const uint8
+ }
+ 
+ extern "C" int clue_count(const uint8_t*);
+-template<bool Count>
+-static int grid_construct_impl(const uint8_t* givens,uint8_t* out,uint32_t* planes){
++extern "C" int grid_construct(const uint8_t* givens,uint8_t* out,uint32_t* planes){
+     using namespace gridwave;
+     int clues=clue_count(givens);if(clues<=16)return 512+clues;
+     V cells[9],fixed[9];for(int r=0;r<9;++r){cells[r]=load(givens,r);fixed[r]=single(cells[r]);}
+@@ -332,7 +331,7 @@ static int grid_construct_impl(const uint8_t* givens,uint8_t* out,uint32_t* plan
+     };
+     refresh();
+     unsigned absent=511 ^ (_mm_extract_epi16(_mm256_castsi256_si128(whole(cols)),0)&511);
+-    if constexpr(!Count) if(absent&(absent-1)){symbol_order::restrict_house(givens,cells,fixed,absent,0);refresh();}
++    if(absent&(absent-1)){symbol_order::restrict_house(givens,cells,fixed,absent,0);refresh();}
+     for(;;){
+         if(sudoku::poll(sudoku::Phase::dense_sweep)) return INT32_MIN;
+         V empty=zero(),holes=zero(),gains=zero();
+@@ -362,22 +361,9 @@ static int grid_construct_impl(const uint8_t* givens,uint8_t* out,uint32_t* plan
+         int changed=logic(cells);if(changed<0)return 0;if(!changed){closed=true;break;}
+         for(int r=0;r<9;++r)fixed[r]=single(cells[r]);refresh();
+     }
+-    if constexpr(Count){
+-        if(!fixed_consistent(fixed)) return 0;
+-        for(int b=0;b<3;++b) dense_export(cells[3*b],cells[3*b+1],cells[3*b+2],planes+9*b);
+-        return -1;
+-    }
+     int pick=0;int v=export_state(cells,fixed,planes,givens,pick,clues,logical,sweep,first_gain,second_gain,1);return v<0?v-(closed?128:0)-512*pick:v;
+ }
+ 
+-extern "C" int grid_construct(const uint8_t* givens,uint8_t* out,uint32_t* planes){
+-    return grid_construct_impl<false>(givens,out,planes);
+-}
+-extern "C" int grid_count_frontier(const uint8_t* givens,uint8_t* out,uint32_t* planes){
+-    // Count all completions, including exchanges of digits absent from givens.
+-    return grid_construct_impl<true>(givens,out,planes);
+-}
+-
+ extern "C" void read_root_values(int* out){std::copy_n(gridwave::values,70,out);}
+ 
+ extern "C" int packed_live_frontier(const uint32_t* p,uint32_t* dest){
+diff --git a/src/challenger/src/triad.rs b/src/challenger/src/triad.rs
+index 858be19..585cb91 100644
+--- a/src/challenger/src/triad.rs
++++ b/src/challenger/src/triad.rs
+@@ -1066,13 +1066,7 @@ impl Solver {
+ 
+ // The source plane for (band,digit) has one bit per row-major local cell.
+ pub fn from_masks(planes:&[u32;27])->Option<[u8;81]> {
+-    count_from_masks_inner(planes,1).1
+-}
+-pub fn count_from_masks(planes:&[u32;27])->u64 {
+-    count_from_masks_inner(planes,2).0
+-}
+-fn count_from_masks_inner(planes:&[u32;27],limit:u64)->(u64,Option<[u8;81]>) {
+-    if crate::race_stop(6) {return (0,None);}
++    if crate::race_stop(6) {return None;}
+     unsafe {
+         use core::arch::x86_64::*;
+         let mut state=TState::new();
+@@ -1087,11 +1081,11 @@ fn count_from_masks_inner(planes:&[u32;27],limit:u64)->(u64,Option<[u8;81]>) {
+             }
+             for stack in 0..3 {state.boxen[3*band+stack]=c16(&boxes[stack]);}
+         }
+-        for b in 0..9 {if !seed_box_assertions(&mut state,b){return (0,None);}}
++        for b in 0..9 {if !seed_box_assertions(&mut state,b){return None;}}
+         for b in 0..3 {
+-            if !band_eliminate::<0>(&mut state,b,(b+1)%3) || !band_eliminate::<1>(&mut state,b,(b+1)%3) {return (0,None);}
++            if !band_eliminate::<0>(&mut state,b,(b+1)%3) || !band_eliminate::<1>(&mut state,b,(b+1)%3) {return None;}
+         }
+-        finish_state(&mut state,limit)
++        finish_state(&mut state,1).1
+     }
+ }
+ 
+diff --git a/tools/build.py b/tools/build.py
+index 533ba6d..29aaa64 100644
+--- a/tools/build.py
++++ b/tools/build.py
+@@ -43,7 +43,7 @@ def build(args):
+     for kernel in ('challenger','old','scalar','tdoku'):
+         d=SRC/kernel
+         files=[f for f in d.rglob('*') if f.is_file()]
+-        key=stamp([SRC/'cancellation.hpp',*files],[*vers,*map(str,cc),*map(str,rs),'v2-partial-4' if kernel=='challenger' else 'v2-partial-3'])
++        key=stamp([SRC/'cancellation.hpp',*files],[*vers,*map(str,cc),*map(str,rs),'v2-partial-3'])
+         dest=work/(kernel+'-'+key[:16]+'.o')
+         if not dest.exists():
+             print('Building',kernel,flush=True)
+@@ -58,20 +58,19 @@ def build(args):
+                     call([*rs,'--crate-name',kernel+'_kernel','--crate-type','staticlib','--extern','fastdoku='+str(rlib),d/'entry.rs','-o',static])
+                     native.append(static)
+                 entry='race_'+kernel
+-                extras=['count_challenger'] if kernel=='challenger' else []
+                 raw=t/'kernel.o'
+-                call(['ld','-r','--gc-sections','-u',entry,*(f'-u{x}' for x in extras),'-o',raw,'--start-group',*native,'--end-group'])
++                call(['ld','-r','--gc-sections','-u',entry,'-o',raw,'--start-group',*native,'--end-group'])
+                 # Keep the independently compiled kernels' tables, callbacks and Rust symbols private.
+                 # Undefined external symbols (libc and the common poll routine) retain external linkage.
+                 cleaned=t/'scoped.o'
+-                call(['objcopy','--keep-global-symbol='+entry,*('--keep-global-symbol='+x for x in extras),raw,cleaned]);os.replace(cleaned,dest)
++                call(['objcopy','--keep-global-symbol='+entry,raw,cleaned]);os.replace(cleaned,dest)
+         # Resolve COMDAT groups within this kernel before the final link. Identical
+         # template names in two source versions may have different implementations.
+         scoped=dest.with_suffix('.isolated.o')
+         if not scoped.exists():
+             provisional=work/(scoped.name+'.part')
+             call(['ld','-r','--force-group-allocation',dest,'-o',provisional])
+-            call(['objcopy','--keep-global-symbol=race_'+kernel,*(['--keep-global-symbol=count_challenger'] if kernel=='challenger' else []),provisional,scoped]);provisional.unlink()
++            call(['objcopy','--keep-global-symbol=race_'+kernel,provisional,scoped]);provisional.unlink()
+         objs.append(scoped)
+     if args.objects_only:return
+     front=(P/'variants/queue') if args.queue_experiment else SRC

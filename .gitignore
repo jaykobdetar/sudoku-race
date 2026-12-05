@@ -1,0 +1,11 @@
+/.build/
+/sudoku
+/__pycache__/
+__pycache__/
+
+/docs/calibration-results/public/
+/docs/calibration-results/progress.json
+/docs/calibration-results/sensitivity/
+/.study/
+
+/bench/scratch/
